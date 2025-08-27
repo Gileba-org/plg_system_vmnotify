@@ -15,7 +15,33 @@
         <folder plugin="vmnotify">services</folder>
 		<folder>src</folder>
     </files>
-    <updateservers>
+    	<config>
+		<fields name="params">
+			<fieldset name="basic" label="PLG_SYSTEM_VMNOTIFY_BASIC_FIELDSET_LABEL">
+				<field
+					name="additional_emails"
+					type="subform"
+					label="PLG_SYSTEM_VMNOTIFY_ADDITIONAL_EMAILS_LABEL"
+					description="PLG_SYSTEM_VMNOTIFY_ADDITIONAL_EMAILS_DESC"
+					multiple="true"
+					min="0"
+					max="10"
+					layout="joomla.form.field.subform.repeatable-table">
+					<form>
+						<field
+							name="email"
+							type="email"
+							label="PLG_SYSTEM_VMNOTIFY_EMAIL_LABEL"
+							description="PLG_SYSTEM_VMNOTIFY_EMAIL_DESC"
+							required="true"
+							class="input-large"
+							size="50" />
+					</form>
+				</field>
+			</fieldset>
+		</fields>
+	</config>
+	<updateservers>
 		<server type="extension" priority="1" name="Virtuemart Notify">
 		  https://gileba.be/updates/plg_system_vmnotify.xml</server>
 	  </updateservers>

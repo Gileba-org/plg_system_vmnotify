@@ -87,7 +87,6 @@ final class Vmnotify extends CMSPlugin implements DatabaseAwareInterface
 					$db->quoteName("u.id")
 			)
 			->where($db->quoteName("vmu.virtuemart_vendor_id") . " = " . $virtuemart_vendor_id);
-		echo $db->getQuery(false);
 
 		$db->setQuery($query);
 		$item = $db->loadObject();
@@ -111,11 +110,22 @@ final class Vmnotify extends CMSPlugin implements DatabaseAwareInterface
 		$db->setQuery($query);
 		$item = $db->loadObject();
 
-		// Send the mail to the vendor
+		// Send the mail to the vendor and additional recipients
 		$mailer = new Mail();
 		$mailer->setSender($vendorEmail);
 		$mailer->addReplyTo($vendorEmail);
 		$mailer->addRecipient($vendorEmail);
+		
+		// Add additional email recipients from plugin parameters
+		$additionalEmails = $this->params->get('additional_emails', []);
+		if (!empty($additionalEmails)) {
+			foreach ($additionalEmails as $emailEntry) {
+				if (!empty($emailEntry['email']) && filter_var($emailEntry['email'], FILTER_VALIDATE_EMAIL)) {
+					$mailer->addRecipient($emailEntry['email']);
+				}
+			}
+		}
+		
 		$mailer->setSubject(Text::_("PLG_SYSTEM_VMNOTIFY_MAIL_SUBJECT", $item->product_name));
 		$mailer->setBody(Text::_("PLG_SYSTEM_VMNOTIFY_MAIL_BODY", $item->product_name));
 
